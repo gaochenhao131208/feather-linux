@@ -1,0 +1,118 @@
+cSeaBIOS (version 1.15.0-1)
+
+
+iPXE (https://ipxe.org) 00:03.0 CA00 PCI2.10 PnP PMM+0BF8B340+0BECB340 CA00
+Press Ctrl-B to configure iPXE (PCI 00:03.0)...                                                                               
+
+
+Booting from ROM...
+c
+
+BusyBox v1.30.1 (Ubuntu 1:1.30.1-7ubuntu3.1) built-in shell (ash)
+Enter 'help' for a list of built-in commands.
+
+_____              _   _
+ |  ___|__  __ _  __| |_| |__   ___ _ __
+ | |_ / _ \/ _` |/ _` | __| '_ \ / _ \ '__|
+ |  _|  __/ (_| | (_| | |_| | | |  __/ |
+ |_|  \___|\__,_|\__,_|\__|_| |_|\___|_|
+
+        Feather Linux 0.1  -  Tiny by design, open by nature.
+
+  Kernel  : Linux 5.15 (open source, GPLv2)
+  Userland: BusyBox 1.30 + feather-gui (framebuffer desktop, no X11)
+
+  Quick start:
+    gui          start the graphical desktop (F10 / Quit / 'gui stop' exits)
+    netup        connect network via DHCP (auto-tried at boot)
+    dpkg -i x.deb install a .deb package (demo: /root/examples/hello-feather_1.0_all.deb)
+    feather-info system overview     uname -a    free -m    df -h
+    poweroff / reboot
+feather:/# dpkg --version
+Debian dpkg-lite 0.1 (Feather Linux) - BusyBox ar/tar based mini dpkg
+feather:/# dpkg -c /root/examples/hello-feather_1.0_all.deb
+drwxr-xr-x root/root         0 2026-12-22 14:26:40 ./
+drwxr-xr-x root/root         0 2026-12-22 14:26:40 ./usr/
+drwxr-xr-x root/root         0 2026-12-22 14:26:40 ./usr/bin/
+-rwxr-xr-x root/root       150 2026-12-22 14:26:40 ./usr/bin/hello-feather
+drwxr-xr-x root/root         0 2026-12-22 14:26:40 ./usr/share/
+drwxr-xr-x root/root         0 2026-12-22 14:26:40 ./usr/share/doc/
+drwxr-xr-x root/root         0 2026-12-22 14:26:40 ./usr/share/doc/hello-feather/
+-rw-r--r-- root/root        67 2026-12-22 14:26:40 ./usr/share/doc/hello-feather/copyright
+feather:/# dpkg -i /root/examples/hello-feather_1.0_all.deb
+Unpacking hello-feather (1.0) ...
+Setting up hello-feather (1.0) ...
+[hello-feather] installed into a memory-disk root filesystem
+hello-feather (1.0) installed.
+feather:/# hello-feather
+hello from a real .deb package installed by dpkg
+host: feather   kernel: 5.15.0-217-generic
+Feather Linux 0.1
+Built 2026-12-22 14:27 UTC
+x86_64 / kernel 5.15.0-217-generic
+feather:/# dpkg -l
+Desired=Unknown/Install/Remove/Purge/Hold
+| Status=Not/Inst/Conf-files/Unpacked/halF-conf/Half-inst/trig-aWait/Trig-pend
+|/ Err?=(none)/Reinst-required (Status,Err: uppercase=bad)
+||/ Name             Version        Architecture Description
++++-================-==============-========-===============================
+ii  hello-feather    1.0            all      example package for testing dpkg on Feather Linux
+feather:/# dpkg -L hello-feather
+/usr/
+/usr/bin/
+/usr/bin/hello-feather
+/usr/share/
+/usr/share/doc/
+/usr/share/doc/hello-feather/
+/usr/share/doc/hello-feather/copyright
+feather:/# dpkg -s hello-feather
+Package: hello-feather
+Status: install ok installed
+Version: 1.0
+Section: misc
+Priority: optional
+Architecture: all
+Maintainer: Feather Linux <root@feather>
+Installed-Size: 4
+Description: example package for testing dpkg on Feather Linux
+ A tiny shell script installed by dpkg to show that package
+ installation, removal and querying work on Feather Linux.
+feather:/# httpget http://archive.ubuntu.com/ubuntu/pool/main/h/hello/hello_2.10
+-3build1_amd64.deb /tmp/hello.deb
+httpget: HTTP/1.1 200 OK
+feather:/# ls -l /tmp/hello.deb
+-rw-r--r--    1 root     root         26006 Dec 22 14:28 /tmp/hello.deb
+feather:/# dpkg -c /tmp/hello.deb | head -6
+drwxr-xr-x root/root         0 2024-04-08 15:58:52 ./
+drwxr-xr-x root/root         0 2024-04-08 15:58:52 ./usr/
+drwxr-xr-x root/root         0 2024-04-08 15:58:52 ./usr/bin/
+-rwxr-xr-x root/root     26856 2024-04-08 15:58:52 ./usr/bin/hello
+drwxr-xr-x root/root         0 2024-04-08 15:58:52 ./usr/share/
+drwxr-xr-x root/root         0 2024-04-08 15:58:52 ./usr/share/doc/
+feather:/# dpkg -i /tmp/hello.deb
+dpkg: warning: dependency 'libc6' is not installed (continuing)
+Unpacking hello (2.10-3build1) ...
+Setting up hello (2.10-3build1) ...
+hello (2.10-3build1) installed.
+feather:/# dpkg -l hello
+Desired=Unknown/Install/Remove/Purge/Hold
+| Status=Not/Inst/Conf-files/Unpacked/halF-conf/Half-inst/trig-aWait/Trig-pend
+|/ Err?=(none)/Reinst-required (Status,Err: uppercase=bad)
+||/ Name             Version        Architecture Description
++++-================-==============-========-===============================
+ii  hello-feather    1.0            all      example package for testing dpkg on Feather Linux
+ii  hello            2.10-3build1   amd64    example package based on GNU hello
+feather:/# dpkg -r hello
+Removing hello ...
+hello removed.
+feather:/# dpkg -r hello-feather
+Removing hello-feather ...
+hello-feather removed.
+feather:/# dpkg -l
+Desired=Unknown/Install/Remove/Purge/Hold
+| Status=Not/Inst/Conf-files/Unpacked/halF-conf/Half-inst/trig-aWait/Trig-pend
+|/ Err?=(none)/Reinst-required (Status,Err: uppercase=bad)
+||/ Name             Version        Architecture Description
++++-================-==============-========-===============================
+feather:/# poweroff
+feather:/# [   76.457702] reboot: Power down

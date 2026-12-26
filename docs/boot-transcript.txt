@@ -1,0 +1,51 @@
+c[?7l[2J[0mSeaBIOS (version 1.15.0-1)
+
+
+iPXE (https://ipxe.org) 00:03.0 CA00 PCI2.10 PnP PMM+07F8B340+07ECB340 CA00
+Press Ctrl-B to configure iPXE (PCI 00:03.0)...                                                                               
+
+
+Booting from ROM...
+c[?7l[2J
+
+BusyBox v1.30.1 (Ubuntu 1:1.30.1-7ubuntu3.1) built-in shell (ash)
+Enter 'help' for a list of built-in commands.
+
+_____              _   _
+ |  ___|__  __ _  __| |_| |__   ___ _ __
+ | |_ / _ \/ _` |/ _` | __| '_ \ / _ \ '__|
+ |  _|  __/ (_| | (_| | |_| | | |  __/ |
+ |_|  \___|\__,_|\__,_|\__|_| |_|\___|_|
+
+        Feather Linux 0.1  -  Tiny by design, open by nature.
+
+  Kernel  : Linux 5.15 (open source, GPLv2)
+  Userland: BusyBox 1.30 + feather-gui (framebuffer desktop, no X11)
+
+  Quick start:
+    gui          start the graphical desktop (F10 / Quit / 'gui stop' exits)
+    netup        connect network via DHCP (auto-tried at boot)
+    feather-info system overview     uname -a    free -m    df -h
+    poweroff / reboot
+feather:/# [6nuname -a
+Linux feather 5.15.0-217-generic #227-Ubuntu SMP Mon Dec 7 20:28:08 UTC 2026 x86_64 GNU/Linux
+feather:/# feather-info
+  Feather Linux 0.1  (Tiny by design, open by nature)
+  --------------------------------------------------
+  kernel  : Linux 5.15.0-217-generic x86_64
+  host    : feather
+  userland: BusyBox v1.30.1 (Ubuntu 1:1.30.1-7ubuntu3.1) multi-call binary.
+  applets : 263 busybox commands
+  extras  : feather-gui (fb desktop), httpget, netup, gui
+  uptime  : 2 seconds
+  memory  : 76 MiB total, 38 MiB free
+feather:/# ls /bin | wc -l
+267
+feather:/# free -m
+              total        used        free      shared  buff/cache   available
+Mem:             76          28          38           9           9          47
+Swap:             0           0           0
+feather:/# echo hello from feather > /tmp/hi.txt && cat /tmp/hi.txt
+hello from feather
+feather:/# poweroff
+feather:/# [6n[    3.169414] reboot: Power down

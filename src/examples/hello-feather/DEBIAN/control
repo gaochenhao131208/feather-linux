@@ -1,0 +1,10 @@
+Package: hello-feather
+Version: 1.0
+Section: misc
+Priority: optional
+Architecture: all
+Maintainer: Feather Linux <root@feather>
+Installed-Size: 4
+Description: example package for testing dpkg on Feather Linux
+ A tiny shell script installed by dpkg to show that package
+ installation, removal and querying work on Feather Linux.
