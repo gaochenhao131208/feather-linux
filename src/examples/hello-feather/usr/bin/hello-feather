@@ -1,0 +1,4 @@
+#!/bin/sh
+echo "hello from a real .deb package installed by dpkg"
+echo "host: $(hostname)   kernel: $(uname -r)"
+cat /etc/feather-release 2>/dev/null

@@ -1,0 +1,22 @@
+# Build artefacts
+build/
+out/
+*.qcow2
+*.raw
+*.img
+*.iso
+*.EFI
+core.img
+
+# Downloaded at build time by build.sh (Alpine apk-tools + keys)
+cache/
+
+# Python
+__pycache__/
+*.pyc
+
+# Editors / OS
+.DS_Store
+*.swp
+.vscode/
+.idea/

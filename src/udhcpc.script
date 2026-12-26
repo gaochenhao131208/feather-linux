@@ -1,0 +1,23 @@
+#!/bin/sh
+# udhcpc.script - BusyBox udhcpc hook for Feather Linux
+case "$1" in
+deconfig)
+    ifconfig "$interface" 0.0.0.0 2>/dev/null
+    ;;
+bound|renew)
+    ifconfig "$interface" "$ip" netmask "${subnet:-255.255.255.0}" 2>/dev/null
+    if [ -n "$router" ]; then
+        for r in $router; do
+            route add default gw "$r" 2>/dev/null
+        done
+    fi
+    if [ -n "$dns" ]; then
+        : > /etc/resolv.conf
+        for d in $dns; do
+            echo "nameserver $d" >> /etc/resolv.conf
+        done
+    fi
+    echo "$interface $ip" > /tmp/net.status
+    ;;
+esac
+exit 0

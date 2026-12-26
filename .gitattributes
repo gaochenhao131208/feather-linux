@@ -1,0 +1,11 @@
+* text=auto eol=lf
+
+*.sh   text eol=lf
+*.c    text
+*.h    text
+*.py   text
+*.md   text
+build.sh text eol=lf
+
+*.png  binary
+*.qcow2 binary

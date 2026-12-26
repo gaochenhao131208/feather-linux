@@ -1,0 +1,4 @@
+#!/bin/sh
+set -e
+echo "[hello-feather] installed into a memory-disk root filesystem"
+exit 0

@@ -1,0 +1,18 @@
+_____              _   _
+ |  ___|__  __ _  __| |_| |__   ___ _ __
+ | |_ / _ \/ _` |/ _` | __| '_ \ / _ \ '__|
+ |  _|  __/ (_| | (_| | |_| | | |  __/ |
+ |_|  \___|\__,_|\__,_|\__|_| |_|\___|_|
+
+        Feather Linux 0.1  -  Tiny by design, open by nature.
+
+  Kernel  : Linux 5.15 (open source, GPLv2)
+  Userland: BusyBox 1.30 + feather-gui (framebuffer desktop, no X11)
+
+  Quick start:
+    gui          start the graphical desktop (F10 / Quit / 'gui stop' exits)
+    netup        connect network via DHCP (auto-tried at boot)
+    apk update && apk add <pkg>   online install from Alpine repos (musl, deps solved)
+    dpkg -i x.deb                 install one .deb (demo: /root/examples/hello-feather_1.0_all.deb)
+    feather-info system overview     uname -a    free -m    df -h
+    poweroff / reboot
