@@ -40,6 +40,14 @@ qemu-system-x86_64 -m 128 -drive file=feather-linux-0.1.qcow2,format=qcow2
 
 几秒后出现 `feather:/#`，敲 `gui` 进桌面，`F10` 回 shell。加 `-snapshot` 则改动不落盘。
 
+**方式 A′：VMware / VirtualBox**（同一块盘的 VMDK 封装，内容逐簇一致，`qemu-img compare` 验证过）
+
+```bash
+curl -LO https://github.com/gaochenhao131208/feather-linux/releases/download/v0.1/feather-linux-0.1.vmdk
+```
+
+VMDK 30,081,024 字节，sha256 `6b4481553610655bf55763bff05597d11ff7bb30806713097f70326e6d7e4cdd`。monolithicSparse 单文件：VMware 用「打开虚拟机 → 选择已有虚拟磁盘」，VirtualBox 用「新建 → 使用已有的虚拟硬盘文件」。磁盘控制器选 IDE，内存 128 MB，BIOS 引导即可（UEFI 需要 256 MB）。装完之后改动会写回这个 vmdk。
+
 **方式 B：从源码构建**（Ubuntu 22.04 x86_64，约 5 分钟，无需 root 运行）
 
 ```bash

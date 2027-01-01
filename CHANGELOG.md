@@ -2,11 +2,12 @@
 
 ## 0.1.1 — 2027-01-01
 
-镜像没有变，仍然是 0.1 的 `feather-linux-0.1.qcow2`（19,913,216 字节，sha256 `e5a91fdba297d432df033dcf9e1d4953a0aec01f8969846ce5a784e0fd3912bd`）。这一版动的是仓库本身：
+镜像的**内容**没有变，仍然是 0.1 那块盘（qcow2 19,913,216 字节，sha256 `e5a91fdba297d432df033dcf9e1d4953a0aec01f8969846ce5a784e0fd3912bd`；本次另加了同一块盘的 vmdk 封装）。这一版动的主要是仓库本身：
 
 - README 补上镜像的下载入口：一行 `curl` 加 sha256，之前只写"见 Releases"，没有链接，新访客找不到文件。
 - GUI 章节补三张界面截图（整机首屏、Files 窗口、System 窗口），仓库里的 12 张截图现在全部在 README 中有引用。
 - 新增本文件。
+- Release `v0.1` 追加 VMDK 封装 `feather-linux-0.1.vmdk`（30,081,024 字节，sha256 `6b448155…7e4cdd`）：和 qcow2 是同一块盘，`qemu-img compare` 逐簇验证内容一致；VMware / VirtualBox 可以直接打开，README 补了对应步骤。
 - `v0.1` 标签仍指向修正作者之前的那个提交 `2ff5357`，因此 Release 页显示落后 `main` 一个提交，贡献者列表里挂着一个无关账号（`feather Derek Featherstone`）。修正只需移动标签指针、不动任何文件，资产不受影响：`git tag -f v0.1 f639eb5 && git push -f origin v0.1`。
 
 ## 0.1 — 2026-12-26
