@@ -29,11 +29,14 @@
 
 ## 快速开始
 
-**方式 A：跑现成镜像**（磁盘镜像见仓库 Releases；19 MB 下载即用）
+**方式 A：跑现成镜像**（19 MB，下载即用，在 [Releases](https://github.com/gaochenhao131208/feather-linux/releases) 里）
 
 ```bash
+curl -LO https://github.com/gaochenhao131208/feather-linux/releases/download/v0.1/feather-linux-0.1.qcow2
 qemu-system-x86_64 -m 128 -drive file=feather-linux-0.1.qcow2,format=qcow2
 ```
+
+镜像 19,913,216 字节，sha256 `e5a91fdba297d432df033dcf9e1d4953a0aec01f8969846ce5a784e0fd3912bd`，下完可以核对一下（`sha256sum`）。
 
 几秒后出现 `feather:/#`，敲 `gui` 进桌面，`F10` 回 shell。加 `-snapshot` 则改动不落盘。
 
@@ -60,6 +63,8 @@ git clone <this-repo> feather-linux && cd feather-linux
 
 ## 一、图形界面（Framebuffer GUI）
 
+![启动桌面后：左 Terminal、右 Clock，底部 Dock](docs/screenshot.png)
+
 没有 Xorg、没有 Wayland、没有 GTK/Qt、没有字体库——`feather-gui` 是一个约 1 MB 的静态 C 程序，自己画窗口、自己排字（内置 8×16 点阵字体）、自己做终端模拟（pty + VT100 解析器）。
 
 **桌面内容**
@@ -69,6 +74,13 @@ git clone <this-repo> feather-linux && cd feather-linux
 - **Clock 时钟窗口**：大号 `HH:MM` 数字时钟 + 秒 + 日期星期 + 运行时长
 - **Files 文件查看窗口**：`/` 目录浏览，方向键选择，`Enter` 进目录或查看文本文件（`PgUp/PgDn` 翻页），`Backspace` 返回上级
 - **System 系统信息窗口**：主机名、内核、运行时长、内存、CPU 型号、显示分辨率、网卡 IP、GUI 信息
+
+<p align="center">
+  <img src="docs/screenshot-files.png"  width="47%">
+  <img src="docs/screenshot-system.png" width="47%">
+</p>
+
+左：`F3` 打开的 Files 窗口，方向键选择、`Enter` 进目录或看文件；右：`F4` 打开的 System 窗口，内核、内存、CPU、网卡一屏看完。
 
 **操作方式**
 

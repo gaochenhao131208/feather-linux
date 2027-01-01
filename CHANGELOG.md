@@ -1,0 +1,19 @@
+# Changelog
+
+## 0.1.1 — 2027-01-01
+
+镜像没有变，仍然是 0.1 的 `feather-linux-0.1.qcow2`（19,913,216 字节，sha256 `e5a91fdba297d432df033dcf9e1d4953a0aec01f8969846ce5a784e0fd3912bd`）。这一版动的是仓库本身：
+
+- README 补上镜像的下载入口：一行 `curl` 加 sha256，之前只写"见 Releases"，没有链接，新访客找不到文件。
+- GUI 章节补三张界面截图（整机首屏、Files 窗口、System 窗口），仓库里的 12 张截图现在全部在 README 中有引用。
+- 新增本文件。
+- `v0.1` 标签改为指向 `main` 的提交。此前它指向修正作者之前的那个提交，Release 页显示落后 `main` 一个提交，贡献者列表里因此挂着一个无关账号。
+
+## 0.1 — 2026-12-26
+
+首个版本，磁盘镜像版：qcow2 19 MB（虚拟 256 MiB），Linux 5.15 + BusyBox + 自写 `init` + 自写 framebuffer GUI，BIOS 与 UEFI 均可启动，根文件系统在 ext4 上、改动可持久化。
+
+- 内核 Linux 5.15 LTS，24 个 `.ko`，只带有线与显示需要的驱动
+- initramfs 1.1 MB，只负责找到根分区、挂载、`switch_root`
+- `dpkg`（装单个 `.deb`）与 `apk`（Alpine 官方源，在线解依赖）
+- `httpget`、`netup`、`feather-info` 等自带小工具，无 systemd、无 Xorg
