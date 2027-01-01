@@ -8,6 +8,7 @@
 - GUI 章节补三张界面截图（整机首屏、Files 窗口、System 窗口），仓库里的 12 张截图现在全部在 README 中有引用。
 - 新增本文件。
 - Release `v0.1` 追加 VMDK 封装 `feather-linux-0.1.vmdk`（30,081,024 字节，sha256 `6b448155…7e4cdd`）：和 qcow2 是同一块盘，`qemu-img compare` 逐簇验证内容一致；VMware / VirtualBox 可以直接打开，README 补了对应步骤。
+- 新增 ISO 安装介质 `feather-linux-0.1-installer.iso`（40,093,696 字节，sha256 `447821d0…de54a`）：`grub-mkrescue` 生成的 BIOS/UEFI 双引导混合镜像，也可以 `dd` 到 U 盘。引导后列出磁盘、确认一次，就把同一块盘逐字节写入所选设备——装完的盘与 qcow2 `cmp` 逐字节相同（QEMU 下实测）。构建脚本 `tools/make-iso.sh`，安装器 `tools/installer-init.sh`。
 - `v0.1` 标签仍指向修正作者之前的那个提交 `2ff5357`，因此 Release 页显示落后 `main` 一个提交，贡献者列表里挂着一个无关账号（`feather Derek Featherstone`）。修正只需移动标签指针、不动任何文件，资产不受影响：`git tag -f v0.1 f639eb5 && git push -f origin v0.1`。
 
 ## 0.1 — 2026-12-26

@@ -48,6 +48,21 @@ curl -LO https://github.com/gaochenhao131208/feather-linux/releases/download/v0.
 
 VMDK 30,081,024 字节，sha256 `6b4481553610655bf55763bff05597d11ff7bb30806713097f70326e6d7e4cdd`。monolithicSparse 单文件：VMware 用「打开虚拟机 → 选择已有虚拟磁盘」，VirtualBox 用「新建 → 使用已有的虚拟硬盘文件」。磁盘控制器选 IDE，内存 128 MB，BIOS 引导即可（UEFI 需要 256 MB）。装完之后改动会写回这个 vmdk。
 
+**方式 A″：ISO 安装介质**（40 MB，装到硬盘、U 盘或虚拟机，装完就是方式 A 那块盘）
+
+```bash
+curl -LO https://github.com/gaochenhao131208/feather-linux/releases/download/v0.1/feather-linux-0.1-installer.iso
+dd if=feather-linux-0.1-installer.iso of=/dev/sdX bs=4M && sync   # 写 U 盘；装虚拟机直接把它当光驱
+```
+
+ISO 40,093,696 字节，sha256 `447821d0292630422b96eb5fd2e9228f330bff2073ff10f1c9f49e6faf5de54a`。`grub-mkrescue` 生成的混合镜像，BIOS 与 UEFI 都能引导，也能直接 `dd` 到 U 盘。
+
+引导后是文本界面，不是图形安装器：它列出检测到的磁盘，问你装到哪块（默认 `/dev/sda`），输入 `YES` 确认，然后把镜像逐字节写进去。目标盘至少 256 MB，**盘上原有内容全部被覆盖**。写完拔掉 ISO、从那块盘启动即可，BIOS 和 UEFI 都行。
+
+安装器不重新构建任何东西——它装的就是 release 里那块盘，所以装完的盘和 qcow2 `cmp` 逐字节相同。想自己重建 ISO：`sh tools/make-iso.sh`（依赖见第六节），安装器逻辑在 `tools/installer-init.sh`。
+
+无人值守装机（测试或批量）在 GRUB 里按 `e` 给内核加 `feather.auto=1`，跳过所有提问直接写 `/dev/sda`。
+
 **方式 B：从源码构建**（Ubuntu 22.04 x86_64，约 5 分钟，无需 root 运行）
 
 ```bash
